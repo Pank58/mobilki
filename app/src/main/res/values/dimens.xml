@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="spacing">8dp</dimen>
+    <dimen name="spacing_large">16dp</dimen>
+    <dimen name="logo_size">120dp</dimen>
+    <dimen name="title_text">22sp</dimen>
+    <dimen name="label_text">13sp</dimen>
+    <dimen name="value_text">18sp</dimen>
+</resources>

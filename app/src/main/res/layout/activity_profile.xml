@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_large"
+            android:text="@string/profile_title"
+            android:textSize="@dimen/title_text" />
+
+        <TextView style="@style/ProfileLabel" android:text="@string/label_login" />
+        <TextView android:id="@+id/tvProfileLogin" style="@style/ProfileValue" />
+
+        <TextView style="@style/ProfileLabel" android:text="@string/label_name" />
+        <TextView android:id="@+id/tvProfileName" style="@style/ProfileValue" />
+
+        <TextView style="@style/ProfileLabel" android:text="@string/label_email" />
+        <TextView android:id="@+id/tvProfileEmail" style="@style/ProfileValue" />
+
+        <TextView style="@style/ProfileLabel" android:text="@string/label_phone" />
+        <TextView android:id="@+id/tvProfilePhone" style="@style/ProfileValue" />
+
+        <TextView style="@style/ProfileLabel" android:text="@string/label_birth" />
+        <TextView android:id="@+id/tvProfileBirth" style="@style/ProfileValue" />
+
+        <TextView style="@style/ProfileLabel" android:text="@string/label_gender" />
+        <TextView android:id="@+id/tvProfileGender" style="@style/ProfileValue" />
+
+        <Button
+            android:id="@+id/btnProfileBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:text="@string/btn_back" />
+    </LinearLayout>
+</ScrollView>

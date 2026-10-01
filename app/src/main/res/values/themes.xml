@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Pichaev" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Тема по умолчанию (на неё ссылается манифест) -->
+    <style name="Theme.Pichaev" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/purple_500</item>
+        <item name="android:colorAccent">@color/purple_500</item>
+    </style>
+
+    <!-- Дневная тема -->
+    <style name="Theme.Pichaev.Day" parent="Theme.Pichaev" />
+
+    <!-- Ночная тема: явно указанный parent заменяет наследование по точке в имени -->
+    <style name="Theme.Pichaev.Night" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/purple_200</item>
+        <item name="android:colorAccent">@color/purple_200</item>
+    </style>
+
+    <!-- Стили полей окна «Профиль» -->
+    <style name="ProfileLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing</item>
+        <item name="android:textSize">@dimen/label_text</item>
+        <item name="android:alpha">0.7</item>
+    </style>
+
+    <style name="ProfileValue">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/value_text</item>
+    </style>
 </resources>
