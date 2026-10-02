@@ -32,12 +32,9 @@ class RegistrationActivity : BaseActivity() {
     private lateinit var etPassword2: EditText
     private lateinit var etName: EditText
     private lateinit var etEmail: EditText
-    private lateinit var etPhone: EditText
-    private lateinit var etBirth: EditText
     private lateinit var rgGender: RadioGroup
     private lateinit var cbAgree: CheckBox
 
-    // ---------- Жизненный цикл ----------
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,8 +46,6 @@ class RegistrationActivity : BaseActivity() {
         etPassword2 = findViewById(R.id.etRegPassword2)
         etName = findViewById(R.id.etRegName)
         etEmail = findViewById(R.id.etRegEmail)
-        etPhone = findViewById(R.id.etRegPhone)
-        etBirth = findViewById(R.id.etRegBirth)
         rgGender = findViewById(R.id.rgGender)
         cbAgree = findViewById(R.id.cbAgree)
 
@@ -71,8 +66,6 @@ class RegistrationActivity : BaseActivity() {
         etPassword2.setText(savedInstanceState.getString(STATE_PASSWORD2, ""))
         etName.setText(savedInstanceState.getString(STATE_NAME, ""))
         etEmail.setText(savedInstanceState.getString(STATE_EMAIL, ""))
-        etPhone.setText(savedInstanceState.getString(STATE_PHONE, ""))
-        etBirth.setText(savedInstanceState.getString(STATE_BIRTH, ""))
         val genderId = savedInstanceState.getInt(STATE_GENDER, -1)
         if (genderId != -1) rgGender.check(genderId) else rgGender.clearCheck()
         cbAgree.isChecked = savedInstanceState.getBoolean(STATE_AGREE, false)
@@ -101,8 +94,6 @@ class RegistrationActivity : BaseActivity() {
         outState.putString(STATE_PASSWORD2, etPassword2.text.toString())
         outState.putString(STATE_NAME, etName.text.toString())
         outState.putString(STATE_EMAIL, etEmail.text.toString())
-        outState.putString(STATE_PHONE, etPhone.text.toString())
-        outState.putString(STATE_BIRTH, etBirth.text.toString())
         outState.putInt(STATE_GENDER, rgGender.checkedRadioButtonId)
         outState.putBoolean(STATE_AGREE, cbAgree.isChecked)
     }
@@ -117,7 +108,6 @@ class RegistrationActivity : BaseActivity() {
         Log.i(TAG, "RegistrationActivity: onDestroy")
     }
 
-    // ---------- Логика окна ----------
 
     private fun register() {
         val login = etLogin.text.toString().trim()
@@ -125,8 +115,6 @@ class RegistrationActivity : BaseActivity() {
         val password2 = etPassword2.text.toString()
         val name = etName.text.toString().trim()
         val email = etEmail.text.toString().trim()
-        val phone = etPhone.text.toString().trim()
-        val birth = etBirth.text.toString().trim()
 
         // Проверка обязательных полей
         val required = listOf(etLogin, etPassword, etPassword2, etName, etEmail)
@@ -158,7 +146,7 @@ class RegistrationActivity : BaseActivity() {
 
         val gender = findViewById<RadioButton>(rgGender.checkedRadioButtonId).text.toString()
 
-        Prefs.saveUser(this, User(login, password, name, email, phone, birth, gender))
+        Prefs.saveUser(this, User(login, password, name, email, gender))
         Toast.makeText(this, R.string.registration_done, Toast.LENGTH_SHORT).show()
         finish() // возвращаемся в окно «Приветствие»
     }

@@ -27,12 +27,6 @@
         <TextView style="@style/ProfileLabel" android:text="@string/label_email" />
         <TextView android:id="@+id/tvProfileEmail" style="@style/ProfileValue" />
 
-        <TextView style="@style/ProfileLabel" android:text="@string/label_phone" />
-        <TextView android:id="@+id/tvProfilePhone" style="@style/ProfileValue" />
-
-        <TextView style="@style/ProfileLabel" android:text="@string/label_birth" />
-        <TextView android:id="@+id/tvProfileBirth" style="@style/ProfileValue" />
-
         <TextView style="@style/ProfileLabel" android:text="@string/label_gender" />
         <TextView android:id="@+id/tvProfileGender" style="@style/ProfileValue" />
 

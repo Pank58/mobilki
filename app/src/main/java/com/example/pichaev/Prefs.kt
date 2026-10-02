@@ -9,8 +9,6 @@ data class User(
     val password: String,
     val name: String,
     val email: String,
-    val phone: String,
-    val birthDate: String,
     val gender: String
 )
 
@@ -27,8 +25,6 @@ object Prefs {
     private const val KEY_PASSWORD = "user_password"
     private const val KEY_NAME = "user_name"
     private const val KEY_EMAIL = "user_email"
-    private const val KEY_PHONE = "user_phone"
-    private const val KEY_BIRTH = "user_birth"
     private const val KEY_GENDER = "user_gender"
 
     private fun prefs(context: Context): SharedPreferences =
@@ -47,8 +43,6 @@ object Prefs {
             .putString(KEY_PASSWORD, user.password)
             .putString(KEY_NAME, user.name)
             .putString(KEY_EMAIL, user.email)
-            .putString(KEY_PHONE, user.phone)
-            .putString(KEY_BIRTH, user.birthDate)
             .putString(KEY_GENDER, user.gender)
             .apply()
     }
@@ -62,8 +56,6 @@ object Prefs {
             password = p.getString(KEY_PASSWORD, "") ?: "",
             name = p.getString(KEY_NAME, "") ?: "",
             email = p.getString(KEY_EMAIL, "") ?: "",
-            phone = p.getString(KEY_PHONE, "") ?: "",
-            birthDate = p.getString(KEY_BIRTH, "") ?: "",
             gender = p.getString(KEY_GENDER, "") ?: ""
         )
     }

@@ -2,8 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Начиная с Android 11 приложение «не видит» чужие приложения.
-         Без этого блока resolveActivity() вернёт null и почта/звонилка не откроются. -->
+
     <queries>
         <intent>
             <action android:name="android.intent.action.SENDTO" />
@@ -25,7 +24,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Pichaev">
 
-        <!-- Главная (стартовая) activity: окно «Приветствие» -->
+        <!-- Стартовое окно -->
         <activity
             android:name=".HelloActivity"
             android:exported="true">
@@ -35,7 +34,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Остальные окна: без intent-filter, открываются только явным Intent -->
+        <!-- Остальные окна -->
         <activity
             android:name=".RegistrationActivity"
             android:exported="false" />

@@ -19,8 +19,6 @@ class ProfileActivity : BaseActivity() {
         findViewById<TextView>(R.id.tvProfileLogin).text = valueOrDash(user?.login)
         findViewById<TextView>(R.id.tvProfileName).text = valueOrDash(user?.name)
         findViewById<TextView>(R.id.tvProfileEmail).text = valueOrDash(user?.email)
-        findViewById<TextView>(R.id.tvProfilePhone).text = valueOrDash(user?.phone)
-        findViewById<TextView>(R.id.tvProfileBirth).text = valueOrDash(user?.birthDate)
         findViewById<TextView>(R.id.tvProfileGender).text = valueOrDash(user?.gender)
 
         findViewById<Button>(R.id.btnProfileBack).setOnClickListener { finish() }

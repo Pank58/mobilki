@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Pichaev</string>
 
-    <!-- Окно «Приветствие» -->
+
     <string name="hello_title">Добро пожаловать!</string>
     <string name="logo_description">Логотип приложения</string>
     <string name="hint_login">Логин</string>
@@ -10,13 +10,10 @@
     <string name="btn_register">Регистрация</string>
     <string name="btn_exit">Выход</string>
 
-    <!-- Окно «Регистрация» -->
     <string name="registration_title">Регистрация</string>
     <string name="hint_password_repeat">Повторите пароль</string>
     <string name="hint_name">Имя</string>
     <string name="hint_email">E-mail</string>
-    <string name="hint_phone">Телефон</string>
-    <string name="hint_birth">Дата рождения (дд.мм.гггг)</string>
     <string name="label_gender">Пол</string>
     <string name="gender_male">Мужской</string>
     <string name="gender_female">Женский</string>
@@ -25,7 +22,7 @@
     <string name="btn_back">Назад</string>
     <string name="registration_done">Регистрация прошла успешно</string>
 
-    <!-- Ошибки -->
+
     <string name="error_empty_field">Заполните поле</string>
     <string name="error_passwords_differ">Пароли не совпадают</string>
     <string name="error_bad_email">Некорректный e-mail</string>
@@ -36,7 +33,6 @@
     <string name="error_no_email_app">Нет почтового приложения</string>
     <string name="error_no_dial_app">Нет приложения для совершения звонка</string>
 
-    <!-- Окно «Меню» -->
     <string name="menu_welcome">Привет, %1$s!</string>
     <string name="btn_start">Старт</string>
     <string name="btn_profile">Профиль</string>
@@ -53,16 +49,12 @@
     <string name="support_phone">+70000000000</string>
     <string name="report_subject">Сообщение о проблеме в приложении</string>
 
-    <!-- Окно «Профиль» -->
     <string name="profile_title">Профиль</string>
     <string name="label_login">Логин</string>
     <string name="label_name">Имя</string>
     <string name="label_email">E-mail</string>
-    <string name="label_phone">Телефон</string>
-    <string name="label_birth">Дата рождения</string>
     <string name="profile_empty_value">—</string>
 
-    <!-- Окно «Настройки» -->
     <string name="settings_title">Настройки</string>
     <string name="setting_night_mode">Ночная тема</string>
 </resources>

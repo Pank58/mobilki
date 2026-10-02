@@ -27,7 +27,7 @@ class HelloActivity : BaseActivity() {
     private lateinit var etLogin: EditText
     private lateinit var etPassword: EditText
 
-    // ---------- Жизненный цикл ----------
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,12 +40,12 @@ class HelloActivity : BaseActivity() {
         findViewById<Button>(R.id.btnSignIn).setOnClickListener { signIn() }
 
         findViewById<Button>(R.id.btnRegister).setOnClickListener {
-            // Явный Intent: указываем конкретный класс activity
+            // Явный Intent
             startActivity(Intent(this, RegistrationActivity::class.java))
         }
 
         findViewById<Button>(R.id.btnExit).setOnClickListener {
-            finishAffinity() // закрыть все activity приложения
+            finishAffinity()
         }
     }
 
@@ -93,7 +93,7 @@ class HelloActivity : BaseActivity() {
         Log.i(TAG, "HelloActivity: onDestroy")
     }
 
-    // ---------- Логика окна ----------
+
 
     private fun signIn() {
         val login = etLogin.text.toString().trim()
@@ -118,7 +118,7 @@ class HelloActivity : BaseActivity() {
             return
         }
 
-        // Передаём логин в окно «Меню» через Intent (putExtra)
+
         val intent = Intent(this, MenuActivity::class.java)
         intent.putExtra(EXTRA_LOGIN, login)
         startActivity(intent)
