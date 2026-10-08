@@ -6,6 +6,7 @@ import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
+import kotlin.random.Random
 
 /**
  * Окно «Приветствие» (вход): логотип, логин, пароль,
@@ -22,6 +23,7 @@ class HelloActivity : BaseActivity() {
 
         // Ключ для передачи логина в MenuActivity через Intent
         const val EXTRA_LOGIN = "extra_login"
+        const val SECRET_MES = "SECRET_MES"
     }
 
     private lateinit var etLogin: EditText
@@ -98,6 +100,7 @@ class HelloActivity : BaseActivity() {
     private fun signIn() {
         val login = etLogin.text.toString().trim()
         val password = etPassword.text.toString()
+        val message = Random.nextInt()
 
         if (login.isEmpty()) {
             etLogin.error = getString(R.string.error_empty_field)
@@ -121,6 +124,7 @@ class HelloActivity : BaseActivity() {
 
         val intent = Intent(this, MenuActivity::class.java)
         intent.putExtra(EXTRA_LOGIN, login)
+        intent.putExtra(SECRET_MES, message)
         startActivity(intent)
     }
 }

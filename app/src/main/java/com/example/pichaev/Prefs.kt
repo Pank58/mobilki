@@ -12,11 +12,7 @@ data class User(
     val gender: String
 )
 
-/**
- * Обёртка над SharedPreferences: здесь хранятся настройка темы (день/ночь)
- * и данные зарегистрированного пользователя, чтобы они не пропадали
- * после закрытия приложения.
- */
+
 object Prefs {
     private const val FILE_NAME = "pichaev_prefs"
 

@@ -24,6 +24,10 @@ class MenuActivity : BaseActivity() {
         val login = intent.getStringExtra(HelloActivity.EXTRA_LOGIN) ?: ""
         findViewById<TextView>(R.id.tvWelcome).text = getString(R.string.menu_welcome, login)
 
+        val message = intent.getIntExtra(HelloActivity.SECRET_MES,1) ?: 1
+        Log.i(TAG, "Message:$message")
+
+
         findViewById<Button>(R.id.btnStart).setOnClickListener {
             Toast.makeText(this, R.string.start_stub, Toast.LENGTH_SHORT).show()
         }
@@ -53,7 +57,7 @@ class MenuActivity : BaseActivity() {
     /** Неявный Intent: открыть почтовое приложение. */
     private fun sendEmail() {
         val intent = Intent(Intent.ACTION_SENDTO).apply {
-            data = Uri.parse("mailto:") // только почтовые приложения
+            data = Uri.parse("mailto:")
             putExtra(Intent.EXTRA_EMAIL, arrayOf(getString(R.string.support_email)))
             putExtra(Intent.EXTRA_SUBJECT, getString(R.string.report_subject))
         }
@@ -69,8 +73,6 @@ class MenuActivity : BaseActivity() {
     }
 
     private fun startImplicit(intent: Intent, errorMessage: Int) {
-        // resolveActivity проверяет, есть ли в системе приложение для этого Intent.
-        // Начиная с Android 11 для этого нужен блок <queries> в манифесте.
         if (intent.resolveActivity(packageManager) != null) {
             startActivity(intent)
         } else {
