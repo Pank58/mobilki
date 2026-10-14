@@ -11,16 +11,26 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Pichaev">
+
+        <!-- Стартовое окно = то, у которого intent-filter с MAIN и LAUNCHER.
+             Для демонстрации переносите этот блок к нужной activity
+             и ставьте ей exported="true", остальным — "false". -->
         <activity
-            android:name=".HelloActivity"
+            android:name=".UserListActivity"
             android:exported="true">
             <intent-filter>
-                <action android:name=
-                    "android.intent.action.MAIN" />
-                <category android:name=
-                    "android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".RegistrationActivity"
+            android:exported="false" />
+
+<!--        <activity-->
+<!--            android:name=".UserListActivity"-->
+<!--            android:exported="false" />-->
     </application>
 
 </manifest>

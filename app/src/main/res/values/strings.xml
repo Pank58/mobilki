@@ -1,3 +1,37 @@
 <resources>
     <string name="app_name">Pichaev</string>
+
+    <!-- HelloActivity -->
+    <string name="hello_text">Hello!</string>
+    <string name="btn_press">Нажми!</string>
+    <string name="btn_pressed">НАЖАТО!</string>
+
+    <!-- Форма регистрации -->
+    <string name="registration_title">Регистрация</string>
+    <string name="avatar_description">Аватар пользователя</string>
+    <string name="btn_choose_avatar">Выбрать аватар</string>
+    <string name="hint_login">Логин</string>
+    <string name="hint_password">Пароль</string>
+    <string name="hint_fio">ФИО</string>
+    <string name="hint_birth">Дата рождения</string>
+    <string name="label_gender">Пол</string>
+    <string name="gender_male">М</string>
+    <string name="gender_female">Ж</string>
+    <string name="btn_do_register">Зарегистрироваться</string>
+    <string name="error_empty_field">Заполните поле</string>
+    <string name="error_no_gender">Выберите пол</string>
+    <string name="registration_done">Данные формы записаны в лог</string>
+
+    <!-- Список пользователей -->
+    <string name="users_title">Пользователи</string>
+    <string name="hint_new_user">Имя нового пользователя</string>
+    <string name="btn_add">Добавить</string>
+    <string name="default_user_name">Пользователь %1$d</string>
+    <string name="user_selected">Выбран: %1$s</string>
+    <string-array name="sample_users">
+        <item>Иванов Иван</item>
+        <item>Петров Пётр</item>
+        <item>Сидорова Анна</item>
+        <item>Кузнецова Мария</item>
+    </string-array>
 </resources>

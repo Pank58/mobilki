@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Внешний вид одной строки списка пользователей -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/item_min_height"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/spacing"
+    android:paddingBottom="@dimen/spacing">
+
+    <ImageView
+        android:id="@+id/itemAvatar"
+        android:layout_width="@dimen/item_avatar_size"
+        android:layout_height="@dimen/item_avatar_size"
+        android:contentDescription="@string/avatar_description"
+        android:src="@drawable/avatar_1" />
+
+    <!-- Сюда ArrayAdapter подставляет текст элемента -->
+    <TextView
+        android:id="@+id/itemContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_large"
+        android:textSize="@dimen/item_text" />
+</LinearLayout>
