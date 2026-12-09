@@ -31,6 +31,8 @@ object Prefs {
     private const val FILE_NAME = "pichaev_prefs"
 
     private const val KEY_NIGHT = "night_mode"
+    private const val KEY_DB_DELAY_ENABLED = "db_delay_enabled"
+    private const val KEY_DB_DELAY_SECONDS = "db_delay_seconds"
     private const val KEY_LOGIN = "user_login"
     private const val KEY_PASSWORD = "user_password"
     private const val KEY_FIO = "user_fio"
@@ -48,6 +50,23 @@ object Prefs {
 
     fun setNightMode(context: Context, night: Boolean) {
         prefs(context).edit().putBoolean(KEY_NIGHT, night).apply()
+    }
+
+    // Настройки ЛР №6. Задержка отключена по умолчанию.
+    fun isDbDelayEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_DB_DELAY_ENABLED, false)
+
+    fun setDbDelayEnabled(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(KEY_DB_DELAY_ENABLED, enabled).apply()
+    }
+
+    fun getDbDelaySeconds(context: Context): Int =
+        prefs(context).getInt(KEY_DB_DELAY_SECONDS, 3).coerceIn(1, 5)
+
+    fun setDbDelaySeconds(context: Context, seconds: Int) {
+        prefs(context).edit()
+            .putInt(KEY_DB_DELAY_SECONDS, seconds.coerceIn(1, 5))
+            .apply()
     }
 
     fun saveUser(context: Context, user: User) {

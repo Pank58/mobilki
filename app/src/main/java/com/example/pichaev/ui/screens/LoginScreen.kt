@@ -13,15 +13,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import com.example.pichaev.data.AppDatabase
 import com.example.pichaev.data.UserEntity
 import com.example.pichaev.data.UserRepository
-import kotlinx.coroutines.launch
 import com.example.pichaev.data.AuthLog
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,7 +37,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.pichaev.Prefs
 import com.example.pichaev.R
 import com.example.pichaev.ui.theme.PichaevTheme
 
@@ -53,9 +50,9 @@ fun LoginScreen(
     val context = LocalContext.current
 
     val repo = remember(context) {
-        UserRepository(AppDatabase.getInstance(context))
+        UserRepository(AppDatabase.getInstance(context), context)
     }
-    val scope = rememberCoroutineScope()
+    val threadTask = rememberThreadTask()
     var isSigningIn by remember { mutableStateOf(false) }
 
     // Состояние полей. rememberSaveable сохраняет его при повороте экрана (через Bundle).
@@ -65,7 +62,6 @@ fun LoginScreen(
 
     // Строки из ресурсов получаем заранее: внутри onClick stringResource вызывать нельзя
     val errEmpty = stringResource(R.string.error_empty_field)
-    val errNoUser = stringResource(R.string.error_no_user)
     val errWrong = stringResource(R.string.error_wrong_credentials)
 
     ScreenColumn(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -120,37 +116,43 @@ fun LoginScreen(
             if (isSigningIn) return@WideButton
             isSigningIn = true
 
-            scope.launch {
-                try {
-                    val user = repo.signIn(login, password)
-
-
-                    if (user == null) {
-                        Toast.makeText(
-                            context,
-                            errWrong,
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    } else {
+            // Снимок значений полей берём в UI-потоке до старта Thread.
+            val enteredLogin = login
+            val enteredPassword = password
+            threadTask.execute(
+                name = "SignIn",
+                background = {
+                    val user = repo.signIn(enteredLogin, enteredPassword)
+                    if (user != null) {
                         try {
                             AuthLog.recordLogin(context, user)
                         } catch (e: Exception) {
                             Log.e(TAG, "Не удалось записать журнал", e)
                         }
-
-                        onLoginSuccess(user)
                     }
-
-                } catch (e: Exception) {
-                    Log.e(TAG, "Ошибка авторизации", e)
-                    Toast.makeText(
-                        context, "Ошибка базы данных", Toast.LENGTH_SHORT
-                    ).show()
-                } finally {
+                    user
+                },
+                onResult = { result ->
+                    // Этот блок запускается Handler-ом в UI-потоке.
                     isSigningIn = false
+                    result.onSuccess { user ->
+                        if (user == null) {
+                            Toast.makeText(context, errWrong, Toast.LENGTH_SHORT).show()
+                        } else {
+                            onLoginSuccess(user)
+                        }
+                    }.onFailure { error ->
+                        Log.e(TAG, "Ошибка авторизации", error)
+                        Toast.makeText(context, "Ошибка базы данных", Toast.LENGTH_SHORT).show()
+                    }
                 }
-            }
+            )
 
+        }
+        if (isSigningIn) {
+            Spacer(Modifier.height(12.dp))
+            CircularProgressIndicator(modifier = Modifier.size(28.dp))
+            Text("Проверка данных, запрос к базе...")
         }
         WideOutlinedButton(stringResource(R.string.btn_register)) {
             Log.i(TAG, "Нажата кнопка «Регистрация»: переход к форме регистрации")

@@ -2,12 +2,10 @@ package com.example.pichaev.ui.screens
 
 
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import com.example.pichaev.data.AppDatabase
 import com.example.pichaev.data.RegistrationData
 import com.example.pichaev.data.RegisterResult
 import com.example.pichaev.data.UserRepository
-import kotlinx.coroutines.launch
 import android.app.DatePickerDialog
 import android.util.Log
 import android.util.Patterns
@@ -24,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -46,9 +45,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.pichaev.AVATARS
-import com.example.pichaev.Prefs
 import com.example.pichaev.R
-import com.example.pichaev.User
 import com.example.pichaev.ui.theme.PichaevTheme
 import java.util.Calendar
 
@@ -62,9 +59,9 @@ fun RegistrationScreen(
 
 
     val repo = remember(context) {
-        UserRepository(AppDatabase.getInstance(context))
+        UserRepository(AppDatabase.getInstance(context), context)
     }
-    val scope = rememberCoroutineScope()
+    val threadTask = rememberThreadTask()
     var isSaving by remember { mutableStateOf(false) }
     var databaseError by remember { mutableStateOf<String?>(null) }
 
@@ -211,43 +208,38 @@ fun RegistrationScreen(
             isSaving = true
             databaseError = null
 
-            scope.launch {
-                try {
-                    val result = repo.register(
-                        RegistrationData(
-                            login.trim(),
-                            password,
-                            fio.trim(),
-                            email.trim(),
-                            phone.trim(),
-                            birth,
-                            gender,
-                            avatarIndex
-                        )
-                    )
-
-                    when (result) {
-                        RegisterResult.REGISTERED -> {
-                            Toast.makeText(
-                                context, msgDone, Toast.LENGTH_SHORT
-                            ).show()
-                            onRegistered()
-                        }
-
-                        RegisterResult.LOGIN_TAKEN -> {
-                            databaseError = "Этот логин уже занят"
-                        }
-                    }
-                } catch (e: Exception) {
-                    Log.e(TAG, "Ошибка регистрации", e)
-                    databaseError = "Не удалось сохранить пользователя"
-                } finally {
+            val enteredData = RegistrationData(
+                login.trim(), password, fio.trim(), email.trim(),
+                phone.trim(), birth, gender, avatarIndex
+            )
+            threadTask.execute(
+                name = "Register",
+                background = { repo.register(enteredData) },
+                onResult = { result ->
+                    // Handler передаёт результат обратно в UI-поток.
                     isSaving = false
+                    result.onSuccess { status ->
+                        when (status) {
+                            RegisterResult.REGISTERED -> {
+                                Toast.makeText(context, msgDone, Toast.LENGTH_SHORT).show()
+                                onRegistered()
+                            }
+                            RegisterResult.LOGIN_TAKEN -> {
+                                databaseError = "Этот логин уже занят"
+                            }
+                        }
+                    }.onFailure { error ->
+                        Log.e(TAG, "Ошибка регистрации", error)
+                        databaseError = "Не удалось сохранить пользователя"
+                    }
                 }
-            }
+            )
 
         }
-        if (isSaving) Text("Регистрация...")
+        if (isSaving) {
+            CircularProgressIndicator(modifier = Modifier.size(28.dp))
+            Text("Регистрация: ожидание базы данных...")
+        }
         databaseError?.let { ErrorText(it) }
         WideOutlinedButton(stringResource(R.string.btn_back)) {
             Log.i(TAG, "Нажата кнопка «Назад»: возврат на экран входа")
