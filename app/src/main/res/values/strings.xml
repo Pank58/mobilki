@@ -1,3 +1,75 @@
 <resources>
     <string name="app_name">Pichaev</string>
+
+    <!-- Общие -->
+    <string name="btn_back">Назад</string>
+    <string name="btn_exit">Выход</string>
+    <string name="error_empty_field">Заполните поле</string>
+
+    <!-- Приветствие (вход) -->
+    <string name="hello_title">Добро пожаловать!</string>
+    <string name="logo_description">Логотип приложения</string>
+    <string name="hint_login">Логин</string>
+    <string name="hint_password">Пароль</string>
+    <string name="btn_sign_in">Вход</string>
+    <string name="btn_register">Регистрация</string>
+    <string name="error_no_user">Пользователь не найден. Сначала зарегистрируйтесь</string>
+    <string name="error_wrong_credentials">Неверный логин или пароль</string>
+
+    <!-- Регистрация -->
+    <string name="registration_title">Регистрация</string>
+    <string name="avatar_description">Аватар пользователя</string>
+    <string name="btn_choose_avatar">Выбрать аватар</string>
+    <string name="hint_password_repeat">Повторите пароль</string>
+    <string name="hint_fio">ФИО</string>
+    <string name="hint_email">E-mail</string>
+    <string name="hint_phone">Телефон</string>
+    <string name="btn_choose_birth">Выбрать дату рождения</string>
+    <string name="birth_selected">Дата рождения: %1$s</string>
+    <string name="label_gender">Пол</string>
+    <string name="gender_male">М</string>
+    <string name="gender_female">Ж</string>
+    <string name="btn_do_register">Зарегистрироваться</string>
+    <string name="error_passwords_differ">Пароли не совпадают</string>
+    <string name="error_bad_email">Некорректный e-mail</string>
+    <string name="error_no_birth">Выберите дату рождения</string>
+    <string name="error_no_gender">Выберите пол</string>
+    <string name="registration_done">Регистрация прошла успешно</string>
+
+    <!-- Меню -->
+    <string name="menu_welcome">Привет, %1$s!</string>
+    <string name="btn_start">Старт</string>
+    <string name="btn_profile">Профиль</string>
+    <string name="btn_settings">Настройки</string>
+    <string name="btn_report">Сообщить о проблеме</string>
+    <string name="report_title">Как связаться с поддержкой?</string>
+    <string name="report_email">Написать письмо</string>
+    <string name="report_call">Позвонить</string>
+    <string name="support_email">support@example.com</string>
+    <string name="support_phone">+70000000000</string>
+    <string name="report_subject">Сообщение о проблеме в приложении</string>
+    <string name="error_no_email_app">Нет почтового приложения</string>
+    <string name="error_no_dial_app">Нет приложения для совершения звонка</string>
+
+    <!-- Профиль -->
+    <string name="profile_title">Профиль</string>
+    <string name="profile_empty_value">—</string>
+    <string name="label_birth">Дата рождения</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="setting_night_mode">Ночная тема</string>
+
+    <!-- Список пользователей -->
+    <string name="users_title">Пользователи</string>
+    <string name="hint_new_user">Имя нового пользователя</string>
+    <string name="btn_add">Добавить</string>
+    <string name="default_user_name">Пользователь %1$d</string>
+    <string name="user_selected">Выбран: %1$s</string>
+    <string-array name="sample_users">
+        <item>Иванов Иван</item>
+        <item>Петров Пётр</item>
+        <item>Сидорова Анна</item>
+        <item>Кузнецова Мария</item>
+    </string-array>
 </resources>
